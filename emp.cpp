@@ -60,6 +60,10 @@ public:
  
         cout << "Average Salary: " << average << endl;
     }
+
+    void displayEmployeeCount() {
+    cout << "Total Employees: " << employees.size() << endl;
+}
 };
  
 int main() {
@@ -72,6 +76,7 @@ int main() {
     manager.displayEmployees();
     manager.searchEmployee(102);
     manager.calculateAverageSalary();
+    manager.displayEmployeeCount();
  
     return 0;
 }
