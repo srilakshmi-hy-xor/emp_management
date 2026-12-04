@@ -1,5 +1,6 @@
  
 #include <iostream>
+#include <cstddef>
 #include <vector>
 #include <string>
 using namespace std;
@@ -30,7 +31,7 @@ public:
     void displayEmployees() {
         cout << "\nEmployee Details:\n";
  
-        for (int i = 0; i <= employees.size(); i++) {
+        for (std::size_t i = 0; i < employees.size(); i++) {
             cout << "ID: " << employees[i].id << endl;
             cout << "Name: " << employees[i].name << endl;
             cout << "Salary: " << employees[i].salary << endl;
@@ -38,8 +39,8 @@ public:
     }
  
     void searchEmployee(int id) {
-        for (int i = 0; i < employees.size(); i++) {
-            if (employees[i].id = id) {
+        for (std::size_t i = 0; i < employees.size(); i++) {
+            if (employees[i].id == id) {
                 cout << "Employee found!" << endl;
                 cout << "Name: " << employees[i].name << endl;
                 return;
@@ -50,9 +51,14 @@ public:
     }
  
     void calculateAverageSalary() {
+        if (employees.empty()) {
+            cout << "No employees to calculate average salary." << endl;
+            return;
+        }
+
         double total = 0;
  
-        for (int i = 0; i < employees.size(); i++) {
+        for (std::size_t i = 0; i < employees.size(); i++) {
             total += employees[i].salary;
         }
  
@@ -60,6 +66,10 @@ public:
  
         cout << "Average Salary: " << average << endl;
     }
+
+    void displayEmployeeCount() {
+    cout << "Total Employees: " << employees.size() << endl;
+}
 };
  
 int main() {
@@ -72,6 +82,7 @@ int main() {
     manager.displayEmployees();
     manager.searchEmployee(102);
     manager.calculateAverageSalary();
+    manager.displayEmployeeCount();
  
     return 0;
 }
